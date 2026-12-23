@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Little Door</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#302343;background:#9adefa;font-family:Georgia,serif}
+main{height:100vh;height:100svh;min-height:400px;position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(#81d4fc,#fff6cc 82%);--u:min(.13svh,.24vw);--u:max(.54px,min(.13svh,.24vw))}
+svg{display:block;overflow:visible}
+.scene{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+h1{position:absolute;top:8%;width:100%;margin:0;text-align:center;font-size:calc(55 * var(--u));letter-spacing:-.055em;text-shadow:0 3px #fff8d7}
+.portal{position:absolute;left:50%;bottom:22%;width:calc(250 * var(--u));height:calc(385 * var(--u));transform:translateX(-50%);perspective:850px;cursor:pointer}
+.portal svg{position:absolute;width:100%;height:100%}
+.door{transform-origin:left center;transition:transform .86s cubic-bezier(.4,0,.25,1)}
+.open .door{transform:rotateY(-99deg)}
+.open .portal{transform:translateX(-50%) scale(10);transition:transform .85s .62s ease-in}
+.pill{position:absolute;top:86%;left:50%;transform:translate(-50%,-50%);background:#fff7df;border:3px solid;border-radius:40px;padding:.78em 1.55em;font:bold clamp(14px,calc(18 * var(--u)),21px) Arial,sans-serif;white-space:nowrap;color:inherit;text-decoration:none;box-shadow:0 5px #302343}
+.pill:hover,.portal:hover~.pill{background:#ffe27c}
+.open .pill{opacity:0}
+#inside{display:none;background:linear-gradient(#282254,#7354ae 55%,#f5a5b4);color:#fff4cd}
+#inside h1{font-size:calc(47 * var(--u));text-shadow:0 4px #342456}
+#inside .pill{color:#302343}
+#inside:target{display:block}
+#inside:target~main{display:none}
+.cloud{animation:drift 7s ease-in-out infinite alternate}
+.friend{animation:bob 3s ease-in-out infinite alternate}
+@keyframes drift{to{translate:28px}}
+@keyframes bob{to{translate:0 -12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#guest{animation:enter 1s ease-out}
+@keyframes enter{from{transform:translateX(460px) rotate(32deg)}70%{transform:translateY(-26px)}}
+body[data-world="1"] #outside{background:linear-gradient(#ffa686,#fff1bd)}
+body[data-world="1"] .door{filter:hue-rotate(155deg)}
+body[data-world="1"] #inside{background:linear-gradient(#075367,#4bbabc)}
+body[data-world="2"] #outside{background:linear-gradient(#bc96ff,#ffd4d2)}
+body[data-world="2"] .door{filter:hue-rotate(-78deg)}
+body[data-world="2"] #inside{background:linear-gradient(#702e60,#f68d69)}
+</style>
+<svg width="0" height="0" style="position:absolute"><defs>
+<g id="face" fill="#332440" stroke="none">
+<ellipse cx="-16" rx="4" ry="7"/><ellipse cx="16" rx="4" ry="7"/>
+<path d="M-7 9q7 10 14 0" fill="none" stroke="#332440" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="-27" cy="10" rx="7" ry="4" fill="#ff9286"/><ellipse cx="27" cy="10" rx="7" ry="4" fill="#ff9286"/></g>
+<path id="cloud" fill="#fffaf0" d="M-100 0q-30-40 21-43c-7-61 65-82 89-28 25-19 59-5 58 23 51-7 62 48 23 48Z"/>
+<path id="star" fill="#fff6b9" d="M0 -18Q2 -2 13 0Q2 2 0 18Q-2 2 -13 0Q-2 -2 0 -18"/>
+<g id="flower" stroke="#373244" stroke-width="2.6">
+<path d="M0 0Q7 21 0 46Q-28 32 -23 23Q-8 21 2 39Q10 17 24 22Q22 37 2 43" fill="#54b477"/>
+<path fill="#fffbee" d="M-9-11C-11-33 11-33 9-11C31-24 35 2 14 3C33 20 9 31 0 13C-9 31-33 20-14 3C-35 2-31-24-9-11Z"/><circle r="10" fill="#ffcb43"/></g>
+</defs></svg>
+<main id="inside" tabindex="-1">
+<h1>Welcome, dreamer!</h1>
+<svg class="scene" viewBox="-200 0 400 760" preserveAspectRatio="xMidYMid meet">
+<g id="stars"></g>
+<g class="friend" stroke="#302343" stroke-width="5" stroke-linejoin="round">
+<path fill="#ffda76" d="M-40 218A162 162 0 1 0 155 420Q-63 448 -40 218Z"/>
+<path fill="#fff4c9" stroke="none" d="M-67 241Q-202 317 -129 446Q-180 325 -67 241"/>
+<use href="#face" transform="translate(-73 440) rotate(20)"/>
+<g transform="translate(43 350) rotate(10)"><g id="guest">
+<ellipse rx="49" ry="61" cy="18" fill="#fff4ec"/>
+<path fill="#fff4ec" d="M-46-57C-94-180-30-191-13-79L10-79C13-203 85-176 43-58C116 48-109 46-46-57Z"/>
+<use href="#face" y="-29"/>
+<ellipse cx="-32" cy="68" rx="20" ry="16" fill="#fff4ec"/><ellipse cx="32" cy="68" rx="20" ry="16" fill="#fff4ec"/>
+<use href="#star" transform="translate(0 33) scale(2)" stroke-width="2"/>
+</g></g></g>
+<use href="#cloud" transform="translate(-213 577) scale(1.3)"/><use href="#cloud" x="202" y="530"/>
+</svg>
+<a class="pill" href="#outside">Next door →</a></main>
+<main id="outside">
+<h1>The Little Door</h1>
+<svg class="scene" viewBox="-200 0 400 760" preserveAspectRatio="xMidYMid meet">
+<g class="cloud"><use href="#cloud" x="-225" y="260"/><use href="#cloud" x="240" y="361"/><use href="#cloud" x="-490" y="380"/><use href="#cloud" x="470" y="194"/></g>
+<g transform="translate(330 270)" stroke="#332440" stroke-width="4"><circle r="74" fill="#ffda60"/><use href="#face" transform="scale(1.4)"/></g>
+</svg>
+<svg class="scene" viewBox="-700 0 1400 760" preserveAspectRatio="none">
+<path fill="#79cba4" d="M-700 402Q-410 345 0 560Q400 325 700 429V760H-700"/>
+<path fill="#bae579" d="M-700 570Q0 455 700 570V760H-700"/>
+<path fill="#ffdfac" d="M-95 585L-304 760H304L95 585"/>
+</svg>
+<svg class="scene" viewBox="-200 0 400 760"><ellipse cy="596" rx="166" ry="18" fill="#563947" opacity=".24"/><g id="garden"/></svg>
+<a class="portal" href="#inside" aria-label="Open the door">
+<svg viewBox="0 0 250 385" stroke="#32233f" stroke-width="5" stroke-linejoin="round">
+<path fill="#bc7156" d="M-19 385V125a144 144 0 0 1 288 0V385Z"/>
+<path fill="#ffe1a3" d="M-19 378V119a144 144 0 0 1 288 0V378Z"/>
+<path fill="#523c8a" d="M0 385V125a125 125 0 0 1 250 0V385Z"/>
+<g stroke="none"><use href="#star" x="125" y="190"/><use href="#star" x="72" y="111"/><use href="#star" x="195" y="280"/></g>
+<rect x="-30" y="377" width="310" height="17" rx="7" fill="#f4b77c"/></svg>
+<svg class="door" viewBox="0 0 250 385" stroke="#32233f" stroke-width="5">
+<path fill="#ff827c" d="M0 377V125a125 125 0 0 1 250 0V377Z"/>
+<path fill="none" stroke="#ffb79f" stroke-width="9" d="M10 370V125a115 115 0 0 1 230 0"/>
+<path stroke="#df5963" stroke-width="3" d="M50 28V374M100 5V374M150 5V374M200 28V374"/>
+<circle cx="125" cy="123" r="73" fill="#ffcf67"/><circle cx="125" cy="123" r="59" fill="#a4e4ed"/>
+<path stroke="white" stroke-width="10" opacity=".65" d="M82 133l49-50M93 151l53-54"/>
+<path d="M125 64V182M66 123H184"/>
+<rect x="63" y="274" width="124" height="37" rx="10" fill="#ffcf67"/><path d="M79 292H171" stroke-width="9" stroke-linecap="round"/>
+<circle cx="213" cy="230" r="22" fill="#ac535a"/><circle cx="210" cy="224" r="21" fill="#ffcb46"/><circle cx="204" cy="217" r="6" fill="white" stroke="none"/>
+</svg></a>
+<a class="pill" href="#inside">Open the door →</a>
+</main>
+<script>
+const outsidePage=document.querySelector('#outside');
+function scatter(group,id,x,y,s){
+ const item=document.createElementNS('http://www.w3.org/2000/svg','use');
+ item.setAttribute('href','#'+id);
+ item.setAttribute('transform','translate('+x+' '+y+') scale('+s+')');
+ document.getElementById(group).append(item);
+}
+for(let i=0;i<210;i++)scatter('stars','star',Math.random()*2000-1000,150+Math.random()*610,.15+Math.random()*.65);
+for(let side of [-1,1])for(let i=0;i<25;i++)scatter('garden','flower',side*(168+i*34),565+(i*73+(side+1)*23)%153,.45+(i*17%10)/12);
+let timer;
+outsidePage.onclick=e=>{
+ if(!e.target.closest('a')||e.ctrlKey||e.metaKey||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ e.preventDefault();
+ if(outsidePage.classList.contains('open'))return;
+ outsidePage.classList.add('open');
+ timer=setTimeout(()=>location.hash="inside",1360);
+};
+const guest=document.querySelector('#guest'), bunny=guest.innerHTML;
+let world=0;
+const headings=['The Little Door','The Ocean Door','The Sunset Door'];
+const greetings=['Welcome, dreamer!','Hello, sailor!','Hey, sunshine!'];
+function paint(){
+ document.body.dataset.world=world;
+ outsidePage.querySelector('h1').textContent=headings[world];
+ document.querySelector('#inside h1').textContent=greetings[world];
+ document.querySelector('#inside a').textContent=world===2?'Start again ↻':'Next door →';
+ const fur=world===1?'#ffb55c':'#c98662';
+ const head=world===1?
+ '<path d="M-54-40L-60-99L-22-76Q0-82 22-76L60-99L54-40C80 38-80 38-54-40Z"/><path d="M-48-42l13 4m-13 9 12 3m84-16-13 4m13 9-12 3"/>':
+ '<circle cx="-43" cy="-72" r="23"/><circle cx="43" cy="-72" r="23"/><ellipse cy="-35" rx="59" ry="53"/><ellipse cy="-17" rx="23" ry="17" fill="#ffdfb3"/>';
+ guest.innerHTML=world?bunny.replace(/<path fill="#fff4ec"[^>]+>/,'<g fill="'+fur+'">'+head+'</g>').replaceAll('#fff4ec',fur):bunny;
+ document.querySelector('.door circle:nth-of-type(2)').setAttribute('fill',['#a4e4ed','#fff3b1','#ffbece'][world]);
+}
+document.querySelector('#inside a').onclick=()=>{world=(world+1)%3;paint()};
+onhashchange=()=>{
+ clearTimeout(timer);
+ outsidePage.classList.remove('open');
+ document.title=location.hash==='#inside'?greetings[world]:headings[world];
+};
+</script></html>
